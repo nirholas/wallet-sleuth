@@ -15,7 +15,7 @@
   "scripts": {
     "build": "npm run build --workspace @wallet-sleuth/core && npm run build --workspace @wallet-sleuth/api && npm run build --workspace @wallet-sleuth/cli && npm run build --workspace @wallet-sleuth/web",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "clean": "rm -rf packages/*/dist apps/*/dist apps/web/dist **/*.tsbuildinfo",
+    "clean": "rm -rf packages/*/dist apps/*/dist packages/*/*.tsbuildinfo apps/*/*.tsbuildinfo",
     "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace @wallet-sleuth/api\" \"npm run dev --workspace @wallet-sleuth/web\"",
     "dev:api": "npm run dev --workspace @wallet-sleuth/api",
     "dev:web": "npm run dev --workspace @wallet-sleuth/web",
