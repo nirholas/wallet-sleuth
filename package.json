@@ -4,6 +4,24 @@
   "private": true,
   "description": "Wallet linkage analysis for EVM and Solana. Paste public addresses, get the on-chain evidence that ties them together.",
   "license": "UNLICENSED",
+  "homepage": "https://github.com/nirholas/wallet-sleuth#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/wallet-sleuth.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/wallet-sleuth/issues"
+  },
+  "keywords": [
+    "wallet-clustering",
+    "chain-analysis",
+    "blockchain-forensics",
+    "onchain-analytics",
+    "evm",
+    "solana",
+    "address-linkage",
+    "sybil-detection"
+  ],
   "type": "module",
   "engines": {
     "node": "^22.20.0 || >=24.5.0"

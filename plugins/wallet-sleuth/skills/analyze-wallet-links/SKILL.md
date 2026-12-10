@@ -9,7 +9,7 @@ Wallet Sleuth reads public on-chain history for a set of addresses, runs fourtee
 and returns a score per address pair with the transactions behind it. It never identifies who owns an
 address. Report scores and evidence, and state caveats the report lists.
 
-The package is private and not on npm, so it runs from a clone. Node 20.11 or newer is required.
+The package is private and not on npm, so it runs from a clone. Node 22.20 or newer (or 24.5 or newer) is required.
 
 ## Setup
 

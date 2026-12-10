@@ -2,7 +2,7 @@
 
 > Wallet linkage analysis for EVM and Solana. Paste public addresses, get the on-chain evidence that ties them together.
 
-wallet-sleuth is an open-source repository by nirholas, part of the three.ws ecosystem.
+wallet-sleuth is a public repository by nirholas, part of the three.ws ecosystem. The license is proprietary (all rights reserved): the source is public for auditing, not open source.
 
 ## Docs
 
@@ -10,6 +10,7 @@ wallet-sleuth is an open-source repository by nirholas, part of the three.ws eco
 - [Quick start](https://github.com/nirholas/wallet-sleuth/blob/HEAD/README.md#quick-start)
 - [What makes a link](https://github.com/nirholas/wallet-sleuth/blob/HEAD/README.md#what-makes-a-link)
 - [What makes it trustworthy](https://github.com/nirholas/wallet-sleuth/blob/HEAD/README.md#what-makes-it-trustworthy)
+- [FAQ](https://github.com/nirholas/wallet-sleuth/blob/HEAD/README.md#faq)
 - [Keyless by default, fast when configured](https://github.com/nirholas/wallet-sleuth/blob/HEAD/README.md#keyless-by-default-fast-when-configured)
 - [Chains](https://github.com/nirholas/wallet-sleuth/blob/HEAD/README.md#chains)
 - [Repository layout](https://github.com/nirholas/wallet-sleuth/blob/HEAD/README.md#repository-layout)

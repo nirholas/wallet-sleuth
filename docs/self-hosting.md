@@ -4,13 +4,13 @@ Wallet Sleuth is one Node process. It serves the API and the built web client fr
 
 ## Requirements
 
-Node 20.11 or newer. Nothing else: no database, no queue, no object storage.
+Node 22.20 or newer, or Node 24.5 or newer (the `engines.node` range in `package.json`). Nothing else: no database, no queue, no object storage.
 
 ## Run it
 
 ```bash
 git clone https://github.com/nirholas/wallet-sleuth.git
-cd sleuth
+cd wallet-sleuth
 npm install
 npm run build
 npm start

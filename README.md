@@ -1,18 +1,8 @@
-<h1 align="center">Wallet Sleuth</h1>
+# Wallet Sleuth: wallet linkage analysis for EVM and Solana
 
-<p align="center">
-  <strong>Wallet linkage analysis for EVM and Solana.</strong><br>
-  Paste public addresses. Find out whether they are connected, and see the transactions that prove it.
-</p>
+Wallet Sleuth is a TypeScript tool that scores how likely public EVM and Solana addresses are controlled by the same operator, and shows the exact on-chain transactions behind every score.
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="docs/signals.md">Signals</a> ·
-  <a href="docs/scoring.md">Scoring</a> ·
-  <a href="docs/api.md">API</a> ·
-  <a href="docs/self-hosting.md">Self-hosting</a> ·
-  <a href="docs/privacy-and-ethics.md">Ethics</a>
-</p>
+[Quick start](#quick-start) · [Signals](docs/signals.md) · [Scoring](docs/scoring.md) · [API](docs/api.md) · [Self-hosting](docs/self-hosting.md) · [Ethics](docs/privacy-and-ethics.md) · [FAQ](#faq)
 
 ---
 
@@ -28,9 +18,12 @@ it shows its work so you can judge for yourself.
 
 ## Quick start
 
+Wallet Sleuth is a private npm workspaces monorepo (not published to npm), so it runs from a clone. It
+needs Node 22.20 or newer (or 24.5 or newer).
+
 ```bash
 git clone https://github.com/nirholas/wallet-sleuth.git
-cd sleuth
+cd wallet-sleuth
 npm install
 npm run build
 npm start
@@ -40,12 +33,7 @@ Open <http://localhost:8787>. No API key, no account, no configuration: Wallet S
 public endpoints out of the box.
 
 ```bash
-# command line
-
-<!-- three.ws:badges -->
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/wallet-sleuth?style=flat&logo=github)](https://github.com/nirholas/wallet-sleuth/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/wallet-sleuth?style=flat)](https://github.com/nirholas/wallet-sleuth/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/wallet-sleuth/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/wallet-sleuth/blob/HEAD/AGENTS.md)
-<!-- /three.ws:badges -->
-
+# command line (the built CLI is the `sleuth` binary of apps/cli)
 node apps/cli/dist/index.js analyze \
   0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 \
   0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B --chains ethereum -v
@@ -146,6 +134,58 @@ npm run docs:signals # regenerate docs/signals.md from the signal registry
 `docs/signals.md` is generated from the descriptions attached to each signal in
 `packages/core/src/signals`, so the documentation and the behaviour are edited in the same place and
 cannot drift.
+
+## FAQ
+
+### What is Wallet Sleuth?
+
+A wallet linkage analysis engine with a command line, an HTTP API and a web client. You give it public
+addresses on EVM chains and Solana; it reads their history, runs fourteen signals over it and returns a
+0 to 100 score for every pair, with the evidence behind each score.
+
+### Does it tell me who owns an address?
+
+No. It reports which addresses behave as though one operator is behind them. Public chain data does not
+contain identities and Wallet Sleuth does not try to supply them.
+
+### Which chains does it support?
+
+Fourteen EVM chains (Ethereum, Base, Arbitrum, OP Mainnet, Polygon, Gnosis, Scroll, ZKsync Era, Celo,
+Unichain, BNB Smart Chain, Avalanche, Linea, Blast) and Solana. Bitcoin and other UTXO chains are not
+supported yet. See [docs/faq.md](docs/faq.md).
+
+### Do I need an API key?
+
+No. It reads from public Blockscout instances and public Solana RPC endpoints. Set `ETHERSCAN_API_KEY`
+and `HELIUS_API_KEY` for roughly an order of magnitude faster analyses. See [docs/providers.md](docs/providers.md).
+
+### Is the score a probability, and what do the bands mean?
+
+No, it is a calibrated summary of independent evidence combined with a noisy-OR. The bands are
+confirmed (85+), strong (65 to 84), moderate (40 to 64), weak (20 to 39) and none (below 20). Only
+Solana account ownership and contract deployment can reach confirmed on their own. See
+[docs/scoring.md](docs/scoring.md).
+
+### Why did my analysis take a minute?
+
+It reads real history from rate limited public endpoints. A two-address Solana analysis typically takes
+20 to 30 seconds and an Ethereum one 40 to 60 on the free endpoints; repeat analyses hit the cache.
+See [docs/faq.md](docs/faq.md).
+
+### Does it store the addresses I submit?
+
+They are held in memory for the life of the job (one hour by default), sent to the configured providers to
+read their history, and never written to disk. See [docs/privacy-and-ethics.md](docs/privacy-and-ethics.md).
+
+### Can I self-host it?
+
+Yes. `npm start` serves the API and the web client on one port (8787 by default), and the repository
+ships a Dockerfile. See [docs/self-hosting.md](docs/self-hosting.md).
+
+### Is it open source?
+
+No. The source is public so scores can be audited, but the license is proprietary and all rights are
+reserved. See [License](#license).
 
 ## A word about what this is for
 
