@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
-    "node": ">=20.11"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "workspaces": [
     "packages/*",
