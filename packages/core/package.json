@@ -21,7 +21,7 @@
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
-    "@noble/hashes": "^1.6.1",
+    "@noble/hashes": "^2.5.1",
     "bs58": "^6.0.0",
     "lru-cache": "^11.6.0",
     "p-limit": "^7.3.3"
